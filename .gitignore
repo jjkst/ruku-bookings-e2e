@@ -12,3 +12,6 @@ TestResults/
 
 # Reqnroll generated code-behind
 **/*.feature.cs
+
+# Local run settings hold login details: copy local.runsettings.example and fill it in
+local.runsettings

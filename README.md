@@ -21,6 +21,7 @@ Prerequisites:
 1. The local stack: `docker compose -f ../RukuApiService/docker-compose.local.yml up -d`
 2. The frontend: `cd ../jk-portfolio && npm start`
 3. Playwright 1.56's Chromium, once: `npx playwright@1.56.0 install chromium`
+4. Your run settings, once: `cp local.runsettings.example local.runsettings`, then fill in the owner login your local API seeds (`ADMIN_EMAIL` / `ADMIN_UID`). `local.runsettings` is gitignored.
 
 ```bash
 dotnet test --settings local.runsettings
