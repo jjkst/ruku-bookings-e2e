@@ -1,17 +1,14 @@
-# Build output
-bin/
-obj/
+# Dependencies
+node_modules/
 
-# Test artifacts
-Logs/
-TestResults/
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
 
-# Visual Studio
-.vs/
-*.user
+# playwright-bdd generated files
+.features-gen/
 
-# Reqnroll generated code-behind
-**/*.feature.cs
-
-# Local run settings hold login details: copy local.runsettings.example and fill it in
-local.runsettings
+# Local settings hold the owner login: copy .env.example to .env
+.env
