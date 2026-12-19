@@ -13,6 +13,8 @@ They're written in **TypeScript with [playwright-bdd](https://github.com/vitalet
 | `tests/support/booking-text.ts` | The use-case flow's wording to the app's formats (`15 Jan` → `1/15/2027`, `9 AM` → `9:00 AM - 10:00 AM`), and `eventually(...)` for lists that load asynchronously |
 | `tests/support/booking-flows.ts` | Shared set-up written by a person (launch a service, open a window, book) |
 | `tests/page-objects/base.page.ts` | From the `playwright-typescript-bdd` framework |
+| `tests/validate/locators.spec.ts` | Live-locator validator, written once per app (see below) |
+| `tests/support/actors.ts` | Who is acting, and cleanup; shared by the journeys and the validator |
 | `tests/seed.spec.ts`, `.mcp.json`, `.claude/agents/` | Playwright MCP and its agents (see below) |
 
 ## Run
@@ -29,6 +31,23 @@ npm test
 ```
 
 The journeys create and delete data, so `playwright.config.ts` refuses any `BASE_URL` that isn't the local stack.
+
+### Live-locator validator
+
+```bash
+npx playwright test --project=validate
+```
+
+It puts each screen into the states where its elements appear (register mode, editing, with data) and checks every locator in the generated page objects against the running app:
+- a single element must match exactly one element
+- a list (option grids, cards, toasts) must match at least one
+- every locator must be checked somewhere
+
+The report is written to `test-results/locator-report.md`. Its first run found a generator fault the journeys never hit: the Sign In link also matched the site header's links. Link locators are now scoped to their container. Current result: 41 of 41 checks pass.
+
+## Coverage
+
+[COVERAGE.md](COVERAGE.md) traces each use case from the reviewed flow to its test case, UI journey, API checks and the recorded run, and lists the gaps. The QA pipeline's step 7 generates it.
 
 ## Current result
 

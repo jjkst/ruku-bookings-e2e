@@ -30,5 +30,7 @@ export default defineConfig({
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
     // The Playwright agents' starting point (tests/seed.spec.ts); run it with --project=seed.
     { name: 'seed', testDir: 'tests', testMatch: /seed\.spec\.ts$/, use: { ...devices['Desktop Chrome'] } },
+    // Live-locator validator: every generated locator finds its element on the running app.
+    { name: 'validate', testDir: 'tests/validate', use: { ...devices['Desktop Chrome'] } },
   ],
 });

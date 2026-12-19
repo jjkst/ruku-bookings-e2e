@@ -19,11 +19,11 @@ export class LoginPage extends BasePage {
   // pages/login/login.component.html:71
   private get createAccountButton(): Locator { return this.page.getByRole('button', { name: 'Create Account', exact: true }); }
 
-  // pages/login/login.component.html:80 (no href, so matched by text)
-  private get registerLink(): Locator { return this.page.getByText('Register', { exact: true }); }
+  // pages/login/login.component.html:80 (no href, so matched by text, within app-login .toggle-mode)
+  private get registerLink(): Locator { return this.page.locator('app-login .toggle-mode').getByText('Register', { exact: true }); }
 
-  // pages/login/login.component.html:83 (no href, so matched by text)
-  private get signInLink(): Locator { return this.page.getByText('Sign In', { exact: true }); }
+  // pages/login/login.component.html:83 (no href, so matched by text, within app-login .toggle-mode)
+  private get signInLink(): Locator { return this.page.locator('app-login .toggle-mode').getByText('Sign In', { exact: true }); }
 
   async open(): Promise<void> {
     await this.page.goto('/login');
